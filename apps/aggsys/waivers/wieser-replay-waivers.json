@@ -4943,6 +4943,94 @@
       "author": "aggsys-replay AGG-364 (2026-09-09 tax-account triage)",
       "expires_at": null,
       "created_at": "2026-09-09T09:19:21Z"
+    },
+    {
+      "key_pattern": "R1_gl_trial_balance:entity=Main|account=1400|period=2026-05",
+      "classification": "DATA_GAP",
+      "reason": "Raw-materials asset split: production of raw-classified products (rebar and similar) books account 1400 in the source, core.inventory.finished_goods (1300) in aggsys. Production has no per-item-category output account yet (AGG-665). Extends the 2026-01..04 waiver of the same cause through the 2026-11 window.",
+      "author": "aggsys-replay AGG-364 (2026-11-18 triage, approved by Matt 2026-11-19)",
+      "expires_at": null,
+      "created_at": "2026-11-19T10:00:00Z"
+    },
+    {
+      "key_pattern": "R1_gl_trial_balance:entity=Main|account=1400|period=2026-06",
+      "classification": "DATA_GAP",
+      "reason": "Raw-materials asset split: production of raw-classified products (rebar and similar) books account 1400 in the source, core.inventory.finished_goods (1300) in aggsys. Production has no per-item-category output account yet (AGG-665). Extends the 2026-01..04 waiver of the same cause through the 2026-11 window.",
+      "author": "aggsys-replay AGG-364 (2026-11-18 triage, approved by Matt 2026-11-19)",
+      "expires_at": null,
+      "created_at": "2026-11-19T10:00:00Z"
+    },
+    {
+      "key_pattern": "R1_gl_trial_balance:entity=Main|account=1400|period=2026-07",
+      "classification": "DATA_GAP",
+      "reason": "Raw-materials asset split: production of raw-classified products (rebar and similar) books account 1400 in the source, core.inventory.finished_goods (1300) in aggsys. Production has no per-item-category output account yet (AGG-665). Extends the 2026-01..04 waiver of the same cause through the 2026-11 window.",
+      "author": "aggsys-replay AGG-364 (2026-11-18 triage, approved by Matt 2026-11-19)",
+      "expires_at": null,
+      "created_at": "2026-11-19T10:00:00Z"
+    },
+    {
+      "key_pattern": "R1_gl_trial_balance:entity=Main|account=1400|period=2026-08",
+      "classification": "DATA_GAP",
+      "reason": "Raw-materials asset split: production of raw-classified products (rebar and similar) books account 1400 in the source, core.inventory.finished_goods (1300) in aggsys. Production has no per-item-category output account yet (AGG-665). Extends the 2026-01..04 waiver of the same cause through the 2026-11 window.",
+      "author": "aggsys-replay AGG-364 (2026-11-18 triage, approved by Matt 2026-11-19)",
+      "expires_at": null,
+      "created_at": "2026-11-19T10:00:00Z"
+    },
+    {
+      "key_pattern": "R1_gl_trial_balance:entity=Main|account=1400|period=2026-09",
+      "classification": "DATA_GAP",
+      "reason": "Raw-materials asset split: production of raw-classified products (rebar and similar) books account 1400 in the source, core.inventory.finished_goods (1300) in aggsys. Production has no per-item-category output account yet (AGG-665). Extends the 2026-01..04 waiver of the same cause through the 2026-11 window.",
+      "author": "aggsys-replay AGG-364 (2026-11-18 triage, approved by Matt 2026-11-19)",
+      "expires_at": null,
+      "created_at": "2026-11-19T10:00:00Z"
+    },
+    {
+      "key_pattern": "R1_gl_trial_balance:entity=Main|account=1400|period=2026-10",
+      "classification": "DATA_GAP",
+      "reason": "Raw-materials asset split: production of raw-classified products (rebar and similar) books account 1400 in the source, core.inventory.finished_goods (1300) in aggsys. Production has no per-item-category output account yet (AGG-665). Extends the 2026-01..04 waiver of the same cause through the 2026-11 window.",
+      "author": "aggsys-replay AGG-364 (2026-11-18 triage, approved by Matt 2026-11-19)",
+      "expires_at": null,
+      "created_at": "2026-11-19T10:00:00Z"
+    },
+    {
+      "key_pattern": "R1_gl_trial_balance:entity=Main|account=1400|period=2026-11",
+      "classification": "DATA_GAP",
+      "reason": "Raw-materials asset split: production of raw-classified products (rebar and similar) books account 1400 in the source, core.inventory.finished_goods (1300) in aggsys. Production has no per-item-category output account yet (AGG-665). Extends the 2026-01..04 waiver of the same cause through the 2026-11 window.",
+      "author": "aggsys-replay AGG-364 (2026-11-18 triage, approved by Matt 2026-11-19)",
+      "expires_at": null,
+      "created_at": "2026-11-19T10:00:00Z"
+    },
+    {
+      "key_pattern": "R2_inventory_onhand:product=Cv4x4.5POHD|location=200",
+      "classification": "TITAN_QUIRK",
+      "reason": "Cross-entity transfer: the source's Transfer 102335 (2026-09-23, journal IR12395) moves 8 x Cv4x4.5POHD from plant 200 (entity Main) to plant 999 (entity Form) with no intercompany accounting on its journal (1300 moves 0.08 between plants). Core moves stock between legal entities only as a shipment out of one and a receipt into the other, so the replay excludes the document (coverage class inventory.transfer_cross_entity, aggsys 8a49d522) and the on-hand stays at the origin. Origin side: aggsys holds 8 more than the source.",
+      "author": "aggsys-replay AGG-364 (2026-11-18 triage, approved by Matt 2026-11-19)",
+      "expires_at": null,
+      "created_at": "2026-11-19T10:00:00Z"
+    },
+    {
+      "key_pattern": "R2_inventory_onhand:product=Cv4x4.5POHD|location=999",
+      "classification": "TITAN_QUIRK",
+      "reason": "Cross-entity transfer: the source's Transfer 102335 (2026-09-23, journal IR12395) moves 8 x Cv4x4.5POHD from plant 200 (entity Main) to plant 999 (entity Form) with no intercompany accounting on its journal (1300 moves 0.08 between plants). Core moves stock between legal entities only as a shipment out of one and a receipt into the other, so the replay excludes the document (coverage class inventory.transfer_cross_entity, aggsys 8a49d522) and the on-hand stays at the origin. Destination side: aggsys holds 8 fewer than the source.",
+      "author": "aggsys-replay AGG-364 (2026-11-18 triage, approved by Matt 2026-11-19)",
+      "expires_at": null,
+      "created_at": "2026-11-19T10:00:00Z"
+    },
+    {
+      "key_pattern": "R2_inventory_onhand:product=Rise24x12-EZSn-B|location=200",
+      "classification": "TITAN_QUIRK",
+      "reason": "Cross-entity transfer: the source's Transfer 102335 (2026-09-23, journal IR12395) moves 36 x Rise24x12-EZSn-B from plant 200 (entity Main) to plant 999 (entity Form) with no intercompany accounting on its journal (1300 moves 0.08 between plants). Core moves stock between legal entities only as a shipment out of one and a receipt into the other, so the replay excludes the document (coverage class inventory.transfer_cross_entity, aggsys 8a49d522) and the on-hand stays at the origin. Origin side: aggsys holds 36 more than the source.",
+      "author": "aggsys-replay AGG-364 (2026-11-18 triage, approved by Matt 2026-11-19)",
+      "expires_at": null,
+      "created_at": "2026-11-19T10:00:00Z"
+    },
+    {
+      "key_pattern": "R2_inventory_onhand:product=Rise24x12-EZSn-B|location=999",
+      "classification": "TITAN_QUIRK",
+      "reason": "Cross-entity transfer: the source's Transfer 102335 (2026-09-23, journal IR12395) moves 36 x Rise24x12-EZSn-B from plant 200 (entity Main) to plant 999 (entity Form) with no intercompany accounting on its journal (1300 moves 0.08 between plants). Core moves stock between legal entities only as a shipment out of one and a receipt into the other, so the replay excludes the document (coverage class inventory.transfer_cross_entity, aggsys 8a49d522) and the on-hand stays at the origin. Destination side: aggsys holds 36 fewer than the source.",
+      "author": "aggsys-replay AGG-364 (2026-11-18 triage, approved by Matt 2026-11-19)",
+      "expires_at": null,
+      "created_at": "2026-11-19T10:00:00Z"
     }
   ]
 }

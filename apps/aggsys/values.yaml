@@ -5,18 +5,18 @@ image:
   # (AGG-521/522/523/524/566/604/607/609/623/627/628/630). The hold ended once the
   # Exchange side was in place (AGG-550 steps 1-6; AGG-551 role group + ManageAsApp);
   # see the ORDER note under mailIngest.env.
-  erpServerTag: 20261110-df060bdd
+  erpServerTag: 20261119-62996511
   # The aggsys-tools image (titan-replay/titan-etl + nightly.sh). Tools-only
   # hotfix 20261108-20b0faf6 = erp-server's 1a76f082 + AGG-634 (identity
   # manifest reactivates the people it names) + AGG-635 (a last-good restore
   # migrates and restarts the public server). No new migrations, so the
   # nightly's migrate step stays in lockstep with erp-server; fold back into
   # one tag at the next full bump.
-  toolsTag: 20261110-df060bdd
+  toolsTag: 20261119-62996511
   # The aggsys-mail-ingest image (`task sandbox-images`); only read when mailIngest.enabled.
-  mailIngestTag: 20261110-df060bdd
+  mailIngestTag: 20261119-62996511
   # The aggsys-media-convert image (HEIC to JPEG for agents; only read when mediaConvert.enabled).
-  mediaConvertTag: 20261110-df060bdd
+  mediaConvertTag: 20261119-62996511
   pullPolicy: Always
 
 # Keycloak URLs (AGG-462 / AGG-360 D8). The issuer is https://auth.quoinerp.com
@@ -185,6 +185,7 @@ nightly:
         period_group: WW Leasing L
         name: WW Leasing LLC
         cash_account: "1015"
+        bank_accounts: ["2015"]       # "Open Acct": the sweep holding account its checks draw on (a liability account, not the 1014 money market) — AGG-448 item 1, check 12069
         party_account_policy: explicit
         # no ic_account: no intercompany account names it in the source data
       - label: NEOC                   # Northeast Ohio Concrete LLC (plant 920), acquired 2026-11-10 (AGG-646)
