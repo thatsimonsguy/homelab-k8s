@@ -14,8 +14,10 @@ service:
 # Cluster-internal addresses of the managed apps. API keys come from the
 # media-mcp-secrets SealedSecret (SONARR_API_KEY, RADARR_API_KEY, JACKETT_API_KEY).
 upstreams:
-  sonarr: http://sonarr.sonarr.svc.cluster.local
-  radarr: http://radarr.radarr.svc.cluster.local
+  # Sonarr/Radarr enforce AllowedHosts (config.xml), so they must be called by a hostname on that list:
+  # the cluster DNS names get "400 Bad Request - Invalid Hostname". These resolve to their MetalLB IPs.
+  sonarr: http://sonarr.int.matthewpsimons.com
+  radarr: http://radarr.int.matthewpsimons.com
   jackett: http://jackett.jackett.svc.cluster.local:9117
   transmission: http://transmission.default.svc.cluster.local:9091
   # Sidecar in the Transmission pod that reports the public IP seen through the VPN tunnel.
