@@ -1,0 +1,8 @@
+apiVersion: v2
+name: hvac-mcp
+version: 0.1.0
+description: MCP server in front of the home HVAC controller (LAN only)
+type: application
+appVersion: "0.1.0"
+sources:
+  - https://github.com/thatsimonsguy/hvac-mcp

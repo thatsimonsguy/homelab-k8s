@@ -1,0 +1,33 @@
+# MCP front for the rpi-hvac controller. Its main client is Casper (the voice hub).
+#
+# Exposure model: LAN-ONLY, no auth, same rule as apps/thermostat.
+#   The only listener is a direct MetalLB IP (not Traefik). There is no public
+#   listener and no IngressRoute. NEVER add this service as a public hostname on
+#   the Cloudflare Tunnel: anyone who can reach /mcp can change the heating.
+replicaCount: 1
+
+image:
+  repository: 192.168.2.17:5000/hvac-mcp
+  tag: 0.1.0
+  pullPolicy: IfNotPresent
+
+# LAN listener: http://192.168.2.33/mcp (port 80 -> 8080).
+service:
+  type: LoadBalancer
+  port: 80
+  loadBalancerIP: 192.168.2.33
+
+# The controller's REST API on the Raspberry Pi (external LAN device, static DHCP reservation).
+controller:
+  url: http://192.168.1.48:8080
+
+# Spoken names for zones, as alias=zone_id pairs separated by commas.
+zoneAliases: "upstairs=main_floor"
+
+resources:
+  requests:
+    cpu: 10m
+    memory: 16Mi
+  limits:
+    cpu: 250m
+    memory: 64Mi
