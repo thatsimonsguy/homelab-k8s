@@ -1,0 +1,12 @@
+# Holds the notification mode (home/away) so a restart does not drop "away".
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: lock-mcp-state
+  namespace: lock-mcp
+spec:
+  accessModes: ["ReadWriteOnce"]
+  storageClassName: retain-default-storageclass
+  resources:
+    requests:
+      storage: 16Mi

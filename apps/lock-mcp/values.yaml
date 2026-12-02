@@ -8,7 +8,7 @@ replicaCount: 1
 
 image:
   repository: 192.168.2.17:5000/lock-mcp
-  tag: 0.1.0
+  tag: 0.2.0
   pullPolicy: IfNotPresent
 
 # LAN listener: http://192.168.2.34/mcp (port 80 -> 8080).
@@ -24,6 +24,18 @@ hub:
 # Spoken names for doors, as alias=device_id pairs separated by commas.
 doorAliases: ""
 timezone: America/Chicago
+
+# Doors whose bolt must not be driven (lock/unlock refused; notifications and
+# codes unaffected). Front Door: motor cannot throw the bolt for now.
+maintenanceDoors: "Front Door"
+
+# Household code names that do not push in home mode.
+quietCodes: "Mannie"
+
+# Push notifications (app token in lock-mcp-notify). The hub POSTs lock events
+# to /events/<secret>; that URL is set in the hub's Maker API app, not here.
+gotify:
+  url: http://gotify.gotify.svc
 
 resources:
   requests:

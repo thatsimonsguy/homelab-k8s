@@ -7,6 +7,8 @@ metadata:
     app: {{ .Release.Name }}
 spec:
   replicas: {{ .Values.replicaCount }}
+  strategy:
+    type: Recreate   # single ReadWriteOnce state volume
   selector:
     matchLabels:
       app: {{ .Release.Name }}
@@ -19,6 +21,7 @@ spec:
         runAsNonRoot: true
         runAsUser: 65532   # distroless "nonroot"; numeric so the kubelet can verify it
         runAsGroup: 65532
+        fsGroup: 65532
         seccompProfile:
           type: RuntimeDefault
       containers:
@@ -48,6 +51,25 @@ spec:
             - name: CLIENT_TOKEN_HASHES
               valueFrom:
                 secretKeyRef: { name: lock-mcp-tokens, key: CLIENT_TOKEN_HASHES }
+            - name: MAINTENANCE_DOORS
+              value: {{ .Values.maintenanceDoors | quote }}
+            - name: QUIET_CODES
+              value: {{ .Values.quietCodes | quote }}
+            - name: MODE_STORE
+              value: "file"
+            - name: MODE_FILE
+              value: /state/mode
+            - name: GOTIFY_URL
+              value: {{ .Values.gotify.url | quote }}
+            - name: GOTIFY_TOKEN
+              valueFrom:
+                secretKeyRef: { name: lock-mcp-notify, key: GOTIFY_TOKEN }
+            - name: EVENTS_SECRET
+              valueFrom:
+                secretKeyRef: { name: lock-mcp-notify, key: EVENTS_SECRET }
+          volumeMounts:
+            - name: state
+              mountPath: /state
           ports:
             - name: http
               containerPort: 8080
@@ -65,3 +87,7 @@ spec:
             periodSeconds: 30
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
+      volumes:
+        - name: state
+          persistentVolumeClaim:
+            claimName: lock-mcp-state
