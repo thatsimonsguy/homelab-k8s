@@ -1,0 +1,12 @@
+# Holds the notification mode (silent/verbose) so a restart does not drop it.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: sauna-mcp-state
+  namespace: sauna-mcp
+spec:
+  accessModes: ["ReadWriteOnce"]
+  storageClassName: retain-default-storageclass
+  resources:
+    requests:
+      storage: 16Mi

@@ -1,0 +1,15 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  creationTimestamp: null
+  name: sauna-mcp-notify
+  namespace: sauna-mcp
+spec:
+  encryptedData:
+    GOTIFY_TOKEN: AgCGMQHHEfqcPz9JbeOl9EzvCG2fwwBIcFsgIJPKQNl+5zbdjCVDxkvAHTFQi1MC/tAOYgnZLrc7rgbxh0GPL5uQlloqDDDiGcacSw5r3J9W1VEsIrpJjxlm4uEl+erJ+HtyPzQRwpdhyBAHTNEk56jiEdSIdS4w2oAd9otU+tgf+bL3jwOALKTqkiXuQh96u4vkSLb5Dqfm0PuXDI/xk0OP+h3ErMY2C2k1qy2RSM7cp/TK6tBLV3mtn+ZteeMZYJ7MA7cpV/89ZwurYBgdfB1hWFDMkPOX1eEqHHDKJSsJGFC/wh5+UV39Ag9qWUf1zgQCGp3554iYYQrgaSID8rx8c4lU2iRuVq2wOdkKDeXjuua4vrDo77ZZNBrZkUNImhxbUnbvaFFu1DK3lLVk6dgrzxTlcqAGuHBgZvGd8jev+D1Cbv7rAyiHMVjv31h+2i3GaU3tiLID1o2YlWYtaaWVlRAJzGmcQJQ/Fi+2SQSuyco6/QWx1haKjpQKivXRwoODfipv2zs3cBVd3KqN2BZFYzEQ8HL9ZJDRYm0/hXPsa5Taftpzk9eHPVfXPDKaPVJoykPf30wKdJ2cw+YhXPpqEHqp1SRaodgDUYqOWEXW1aPnThlF1nfqfAo1Frumb2ieyqnhbte8RMbOvZbK7HyDlNzsvxHbiGRgM0yT7Kkr1uxUZvuchCYGUj5iTQpuZEx7UP9elAu0Rs+mWJ3Op6pvpApfjJnUkWzIyoQADnj1CS8NVow+9GOspDvO4lJlijYq
+  template:
+    metadata:
+      creationTimestamp: null
+      name: sauna-mcp-notify
+      namespace: sauna-mcp
