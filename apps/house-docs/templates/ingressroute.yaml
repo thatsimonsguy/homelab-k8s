@@ -1,0 +1,15 @@
+# Plain-HTTP route on the internal host, matching the other *.int apps.
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: house-docs
+  namespace: {{ .Values.namespace }}
+spec:
+  entryPoints:
+    - web
+  routes:
+    - match: Host(`{{ .Values.host }}`)
+      kind: Rule
+      services:
+        - name: house-docs
+          port: 80

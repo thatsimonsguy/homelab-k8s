@@ -1,0 +1,17 @@
+# LAN-only static page. The content is NOT in this (public) repo: it is baked
+# into the image, built from the private thatsimonsguy/house-docs repo.
+# To update: build + push a new tag there, then bump image.tag here.
+#
+# Exposure model — LAN-ONLY, same as apps/thermostat: the gate is DNS.
+#   *.int.matthewpsimons.com resolves to 192.168.2.244 (Traefik, RFC1918), so
+#   only a client already on the LAN can reach it. house.int... is covered by
+#   the existing wildcard — no new DNS record is needed.
+#   NEVER add this host as a public hostname on the Cloudflare Tunnel.
+
+host: house.int.matthewpsimons.com
+namespace: house-docs
+
+image:
+  repository: 192.168.2.17:5000/house-docs
+  tag: 0.1.0
+  pullPolicy: IfNotPresent
