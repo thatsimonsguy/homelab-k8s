@@ -13,5 +13,5 @@ namespace: house-docs
 
 image:
   repository: 192.168.2.17:5000/house-docs
-  tag: 0.1.0
+  tag: 0.1.1
   pullPolicy: IfNotPresent
