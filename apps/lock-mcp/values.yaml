@@ -1,0 +1,34 @@
+# MCP front for the door locks (via the lock hub's Maker API). Main client is Casper.
+#
+# Exposure model: LAN-ONLY, and unlike hvac-mcp/media-mcp's LAN listeners every
+# /mcp request needs a per-client bearer token (hashes in the lock-mcp-tokens
+# SealedSecret). NEVER add this service as a public hostname on the Cloudflare
+# Tunnel: anyone who can reach /mcp with a token can unlock the house.
+replicaCount: 1
+
+image:
+  repository: 192.168.2.17:5000/lock-mcp
+  tag: 0.1.0
+  pullPolicy: IfNotPresent
+
+# LAN listener: http://192.168.2.34/mcp (port 80 -> 8080).
+service:
+  type: LoadBalancer
+  port: 80
+  loadBalancerIP: 192.168.2.34
+
+# The lock hub (external LAN device). App id and token come from lock-mcp-secrets.
+hub:
+  url: http://192.168.1.16
+
+# Spoken names for doors, as alias=device_id pairs separated by commas.
+doorAliases: ""
+timezone: America/Chicago
+
+resources:
+  requests:
+    cpu: 10m
+    memory: 16Mi
+  limits:
+    cpu: 250m
+    memory: 64Mi

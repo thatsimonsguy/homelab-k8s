@@ -1,0 +1,15 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  creationTimestamp: null
+  name: lock-mcp-tokens
+  namespace: lock-mcp
+spec:
+  encryptedData:
+    CLIENT_TOKEN_HASHES: AgA6WH0q4jBjWzl9n2mqOgAhJBs5kKLBj4Di6YyE8R+t0eSeDqQO14yfJt/VIOTe2oxYmi1LDKtiFVVasy4W6heG9hKPouNY9tJVf4ywz29ul3h/oZWWx428Gjw2M8xz09A3/zdYhmpgb1OhSr9c+bh7jAnTjFW9Affojh5BKwJvdYvnghk9DxW0wPV5Vd340W+xed4UiNyMj1Jmu4FjTzOx7VPOn3bY6V3xKFRxOYGs0I4uBzjQFP2Yy3cDZKy72JdB3XVXIkpyiiGequpvghEZW1ZsbaGq8MZeuE7XF3imfRybc0zTvTLmZYaIjU+aMDVttklAV++y6nDPX50ZN5GmePk2T7FowEs+WWbzkxbg8xvvH3Qpw1n80p02HzaWzcaI7VV3Wfm0eCtWEiVE8+AqPQQvVzKTh4pYAvllFviu5Ogjo5Xs1UvNRA9WMz1bSRbabeDltjGJmy5kOBXIMWLArnowowO7rRj58V9DQy1IkBuC3YBczJRivyBP9G0pzgrtMVELsiT4b6PaoomuCAumKcb9bV/boqWlxESr9B/c167JfRZ79BuXff39ZudhGAUQOqoe9WJWMjIaWoLpxNkwNCCmtVt9D3WdoYTZSPEUX47QHuCoypfVk63SofdCFdIP4xmOakBVr2upAiloA52V6lX00NqkZgupUVcoANO7qTvbg5mSWmnc5nj6I3FNDinuhXSCtT1b6/jtWwQX2UQMh+6Pb6Jne/OY9N9KjBmrY2BhbDP0offC3KS6pfEOidtm5DmpY/nAEv01sFHUDPXUiz/AdhGBsP7tLOm4wQi81mApiOLGwA/RpbToeD4pfa5dFlc735/uLrqNyk3xCdrhuTROS9sq/s2JS9b3a80jRFEHLEZAorq3zEqvsmg=
+  template:
+    metadata:
+      creationTimestamp: null
+      name: lock-mcp-tokens
+      namespace: lock-mcp

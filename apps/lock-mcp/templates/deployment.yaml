@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}
+  namespace: lock-mcp
+  labels:
+    app: {{ .Release.Name }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532   # distroless "nonroot"; numeric so the kubelet can verify it
+        runAsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: lock-mcp
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          env:
+            - name: LAN_ADDR
+              value: ":8080"
+            - name: HUBITAT_URL
+              value: {{ .Values.hub.url | quote }}
+            - name: DOOR_ALIASES
+              value: {{ .Values.doorAliases | quote }}
+            - name: TZ
+              value: {{ .Values.timezone | quote }}
+            - name: HUBITAT_APP_ID
+              valueFrom:
+                secretKeyRef: { name: lock-mcp-secrets, key: HUBITAT_APP_ID }
+            - name: HUBITAT_TOKEN
+              valueFrom:
+                secretKeyRef: { name: lock-mcp-secrets, key: HUBITAT_TOKEN }
+            - name: CLIENT_TOKEN_HASHES
+              valueFrom:
+                secretKeyRef: { name: lock-mcp-tokens, key: CLIENT_TOKEN_HASHES }
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 30
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}

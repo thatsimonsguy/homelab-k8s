@@ -1,0 +1,6 @@
+apiVersion: v2
+name: lock-mcp
+version: 0.1.0
+description: MCP server in front of the door locks (LAN only, bearer token required)
+type: application
+appVersion: "0.1.0"

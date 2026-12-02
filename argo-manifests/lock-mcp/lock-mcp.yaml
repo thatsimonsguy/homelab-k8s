@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: lock-mcp
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: 'https://github.com/thatsimonsguy/homelab-k8s.git'
+    targetRevision: main
+    path: 'apps/lock-mcp'
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: 'lock-mcp'
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
