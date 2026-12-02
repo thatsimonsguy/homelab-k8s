@@ -1,0 +1,15 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  creationTimestamp: null
+  name: hvac-mcp-notify
+  namespace: hvac-mcp
+spec:
+  encryptedData:
+    GOTIFY_TOKEN: AgB/PAp6EQT3LSuEg81ceKNmKVJl63F4z7KeaRYOXVrhzdKvvKolCGpCQP2ynQWXssYCu/9SzvT4XLPcAgpV6HayvSIXtgZZkbvlgW9rB4zQYbljxfW6oyQh6snEFTTjYPrDF+bH9AvIK4kCukm89/BKJPlisj6KKILHFC/CZruxGp45UJoy8J7xJyO+uwURvaY2Ao22bSrq/TNW8ECkMJP9dp3LPkEk3TdWdvlNnQv2wV1LhVQR8VetHVzgBWPWQOKMjd+v6kU/OzkRtmIbRMZnEcqyChOaP3bMMvJitbE6lsFAww8eIPopfrcA66u54gxafYUTzX7qM+bmCklt8Qd0lkjHMW3Z1ArS7hf7mbUDglXfMUYkAUAt1c998nmoXW0ymhDcpfTUH/XqoC8g7rp93/zfAdXmA1RdG78LsMU7Br9oa3C7ez8u8MifJwTEKLt0761ZKYIQj0Vhvdl9pKxFJ8cdRJOfNfw5idDSgk3C6SEFjOq2JRmXLgHv2+onKZAdrx/gLvG69vDQWjl25D//pVARdIuzAQf9+yNYvnhvyEoet2UURSDyGKrw6FrzF1pxQDm1HAZsSsv0yQ//jVjhO4lLc3I36YC9UpTKGAl+BXS97mpUyIt9Xz8P8MELddyvrjOZgtk5VV6RVoHbQ8FLLhgOe0eXTbUMLEENQPOQnpXhnJ45H9NWTKeftsSskYhb0wbkELwTUN/rx8ypyhZLMYDNNq+ERu3kkDxM1iMtbZZyk1swbeVmoB6LOwDa2Kzf
+  template:
+    metadata:
+      creationTimestamp: null
+      name: hvac-mcp-notify
+      namespace: hvac-mcp

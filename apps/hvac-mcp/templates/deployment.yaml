@@ -37,6 +37,11 @@ spec:
               value: {{ .Values.controller.url | quote }}
             - name: ZONE_ALIASES
               value: {{ .Values.zoneAliases | quote }}
+            - name: GOTIFY_URL
+              value: {{ .Values.gotify.url | quote }}
+            - name: GOTIFY_TOKEN
+              valueFrom:
+                secretKeyRef: { name: hvac-mcp-notify, key: GOTIFY_TOKEN }
           ports:
             - name: http
               containerPort: 8080
