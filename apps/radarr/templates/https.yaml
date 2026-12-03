@@ -1,0 +1,37 @@
+# HTTPS on {{ .Values.https.host }} without putting an HTTP proxy in front of
+# the app. See the "https" block in values.yaml for why.
+apiVersion: traefik.io/v1alpha1
+kind: IngressRouteTCP
+metadata:
+  name: radarr-https
+  namespace: radarr
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: HostSNI(`{{ .Values.https.host }}`)
+      services:
+        - name: {{ include "radarr.fullname" . }}
+          port: {{ .Values.service.port }}
+  tls: {}
+---
+# Port 443 on the app's own LAN IP, answered by Traefik. Lives in kube-system
+# because a Service can only select pods in its own namespace.
+apiVersion: v1
+kind: Service
+metadata:
+  name: radarr-https
+  namespace: kube-system
+  annotations:
+    metallb.io/allow-shared-ip: {{ .Values.https.sharedIPKey }}
+spec:
+  type: LoadBalancer
+  loadBalancerIP: {{ .Values.service.loadBalancerIP }}
+  ports:
+    - name: https
+      port: 443
+      targetPort: websecure
+      protocol: TCP
+  selector:
+    app.kubernetes.io/instance: traefik-kube-system
+    app.kubernetes.io/name: traefik

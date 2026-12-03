@@ -13,6 +13,16 @@ service:
   port: 80
   loadBalancerIP: 192.168.2.30
 
+# HTTPS for the house guide and browsers, on the same LAN IP and hostname.
+# Traefik terminates TLS with the *.int wildcard certificate (see
+# apps/traefik-edge) and passes the bytes on as a plain TCP stream, so it adds
+# no X-Forwarded-For header and "Disabled for Local Addresses" keeps working.
+# Port 443 on the IP above is a second MetalLB Service that points at Traefik
+# (templates/https.yaml); both Services share the IP through the annotation.
+https:
+  host: sonarr.int.matthewpsimons.com
+  sharedIPKey: sonarr-lan
+
 persistence:
   config:
     enabled: true
@@ -32,4 +42,4 @@ volumes:
 env:
   PUID: "1000"
   PGID: "1000"
-  TZ: "Etc/UTC"
+  TZ: "Etc/UTC"

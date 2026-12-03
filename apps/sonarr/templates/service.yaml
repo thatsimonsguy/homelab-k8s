@@ -3,6 +3,8 @@ kind: Service
 metadata:
   name: {{ include "sonarr.fullname" . }}
   namespace: sonarr
+  annotations:
+    metallb.io/allow-shared-ip: {{ .Values.https.sharedIPKey }}
   labels:
     {{- include "sonarr.labels" . | nindent 4 }}
 spec:
@@ -14,4 +16,4 @@ spec:
       name: http
   selector:
     {{- include "sonarr.selectorLabels" . | nindent 4 }}
-  loadBalancerIP: {{ .Values.service.loadBalancerIP }}
+  loadBalancerIP: {{ .Values.service.loadBalancerIP }}
