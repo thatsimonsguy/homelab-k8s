@@ -5,18 +5,18 @@ image:
   # (AGG-521/522/523/524/566/604/607/609/623/627/628/630). The hold ended once the
   # Exchange side was in place (AGG-550 steps 1-6; AGG-551 role group + ManageAsApp);
   # see the ORDER note under mailIngest.env.
-  erpServerTag: 20261119-62996511
-  # The aggsys-tools image (titan-replay/titan-etl + nightly.sh). Tools-only
-  # hotfix 20261108-20b0faf6 = erp-server's 1a76f082 + AGG-634 (identity
-  # manifest reactivates the people it names) + AGG-635 (a last-good restore
-  # migrates and restarts the public server). No new migrations, so the
-  # nightly's migrate step stays in lockstep with erp-server; fold back into
-  # one tag at the next full bump.
-  toolsTag: 20261119-62996511
+  # 20261203-a6124ac8 = aggsys main a6124ac8: AGG-681 (year-end count write-off
+  # of zero-cost placeholder stock books nothing; inventory reads carry
+  # gl_entry_id) + the web-shell review-screen/design-foundation work. No new
+  # migrations since 62996511.
+  erpServerTag: 20261203-a6124ac8
+  # The aggsys-tools image (titan-replay/titan-etl + nightly.sh). Moves with the
+  # other three; a tools-only hotfix runs ahead of them with a note here.
+  toolsTag: 20261203-a6124ac8
   # The aggsys-mail-ingest image (`task sandbox-images`); only read when mailIngest.enabled.
-  mailIngestTag: 20261119-62996511
+  mailIngestTag: 20261203-a6124ac8
   # The aggsys-media-convert image (HEIC to JPEG for agents; only read when mediaConvert.enabled).
-  mediaConvertTag: 20261119-62996511
+  mediaConvertTag: 20261203-a6124ac8
   pullPolicy: Always
 
 # Keycloak URLs (AGG-462 / AGG-360 D8). The issuer is https://auth.quoinerp.com
