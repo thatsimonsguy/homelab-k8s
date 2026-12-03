@@ -6,6 +6,13 @@
 
 host: sauna.matthewpsimons.com
 
+# LAN-only second name for the same controller, used by the house guide
+# (house.int...). Covered by the *.int wildcard DNS record (192.168.2.244) and
+# the wildcard certificate, so it never goes through Cloudflare and there is no
+# sign-in check. Anyone on the house Wi-Fi can use it, like the thermostat.
+# NEVER add this host as a public hostname on the Cloudflare Tunnel.
+intHost: sauna.int.matthewpsimons.com
+
 # saunad on the tablet (external LAN device — not a pod)
 tablet:
   ip: 192.168.1.208

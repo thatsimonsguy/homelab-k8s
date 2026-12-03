@@ -15,3 +15,38 @@ spec:
       services:
         - name: sauna-tablet
           port: {{ .Values.tablet.port }}
+---
+# LAN-only name (see intHost in values.yaml): HTTPS with Traefik's default
+# certificate (the *.int wildcard, see apps/traefik-edge).
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: sauna-int-https
+  namespace: {{ .Values.namespace }}
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: Host(`{{ .Values.intHost }}`)
+      kind: Rule
+      services:
+        - name: sauna-tablet
+          port: {{ .Values.tablet.port }}
+  tls: {}
+---
+# Plain HTTP stays, without a redirect, so the controller still opens if the
+# certificate ever lapses.
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: sauna-int
+  namespace: {{ .Values.namespace }}
+spec:
+  entryPoints:
+    - web
+  routes:
+    - match: Host(`{{ .Values.intHost }}`)
+      kind: Rule
+      services:
+        - name: sauna-tablet
+          port: {{ .Values.tablet.port }}
