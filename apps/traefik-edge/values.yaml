@@ -21,3 +21,7 @@ tunnel:
 # arrives on them did not come through the tunnel's dedicated origin, so the
 # header is caller-supplied.
 stripCFConnectingIPOn: [web, websecure]
+
+# Default certificate served on websecure (templates/tlsstore.yaml).
+internalTLS:
+  secretName: int-wildcard-tls

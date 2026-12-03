@@ -1,0 +1,16 @@
+# Traefik's default certificate: the Let's Encrypt wildcard for the LAN-only
+# *.int hosts, so an IngressRoute on websecure with `tls: {}` is trusted by
+# browsers without carrying its own certificate. The store must be named
+# `default`, and Traefik reads its secret from this namespace only.
+#
+# The secret is NOT in this repo. It was issued by DNS-01 (those hosts are
+# unreachable from the internet, so HTTP-01 cannot work) and applied to the
+# cluster directly; it has to be renewed before it expires.
+apiVersion: traefik.io/v1alpha1
+kind: TLSStore
+metadata:
+  name: default
+  namespace: kube-system
+spec:
+  defaultCertificate:
+    secretName: {{ .Values.internalTLS.secretName }}
