@@ -13,7 +13,21 @@ spec:
       services:
         - name: {{ include "radarr.fullname" . }}
           port: {{ .Values.service.port }}
-  tls: {}
+  tls:
+    options:
+      name: radarr-http1
+      namespace: radarr
+---
+# Traefik only decrypts here and passes the bytes on, and the app speaks
+# HTTP/1.1 on its plain port, so browsers must not be offered HTTP/2.
+apiVersion: traefik.io/v1alpha1
+kind: TLSOption
+metadata:
+  name: radarr-http1
+  namespace: radarr
+spec:
+  alpnProtocols:
+    - http/1.1
 ---
 # Port 443 on the app's own LAN IP, answered by Traefik. Lives in kube-system
 # because a Service can only select pods in its own namespace.
